@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>이미지 서버 연동 이미지 슬라이더</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@14.0.1/swiper-bundle.min.css" />
+
+  <style>
+    body {
+      background: #f2f2f2;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      font-family: sans-serif;
+    }
+
+    .swiper {
+      width: 600px;
+      height: 350px;
+      background: #fff;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+    }
+
+    .swiper-slide {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .swiper-slide img {
+      width: 200px;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .swiper-slide .title {
+      margin-top: 15px;
+      padding: 0 60px;
+      font-size: 14px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .message {
+      color: #888;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="swiper mySwiper">
+    <div class="swiper-wrapper" id="slideWrapper">
+      <div class="swiper-slide"><p class="message">이미지를 불러오는 중...</p></div>
+    </div>
+
+    <div class="swiper-button-next"></div>
+    <div class="swiper-button-prev"></div>
+
+    <div class="swiper-pagination"></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@14.0.1/swiper-bundle.min.js"></script>
+
+  <script>
+    const API_URL = 'https://jsonplaceholder.typicode.com/photos?_limit=10';
+
+    async function loadPhotos() {
+      const wrapper = document.getElementById('slideWrapper');
+
+      try {
+        const response = await axios.get(API_URL);
+        const photos = response.data;
+        console.log(photos);
+
+        wrapper.innerHTML = '';
+
+        photos.forEach(function (photo) {
+          const slide = document.createElement('div');
+          slide.className = 'swiper-slide';
+          slide.innerHTML = `
+            <img src="${photo.url}" alt="${photo.title}">
+            <p class="title">${photo.title}</p>
+          `;
+          wrapper.appendChild(slide);
+        });
+
+        initSwiper();
+
+      } catch (error) {
+        console.error('데이터를 불러오지 못했습니다.', error);
+        wrapper.innerHTML =
+          '<div class="swiper-slide"><p class="message">이미지를 불러오지 못했습니다.</p></div>';
+      }
+    }
+
+    function initSwiper() {
+      const swiper = new Swiper('.mySwiper', {
+        loop: true,
+        navigation: {
+          nextEl: '.swiper-button-next',
+          prevEl: '.swiper-button-prev',
+        },
+        pagination: {
+          el: '.swiper-pagination',
+          clickable: true,
+        },
+      });
+    }
+
+    loadPhotos();
+  </script>
+</body>
+</html>

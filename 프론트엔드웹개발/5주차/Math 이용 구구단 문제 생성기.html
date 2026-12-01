@@ -1,0 +1,22 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+    </head>
+    <body>
+        <h3>구구단 문제 생성기</h3><hr>
+        <script>
+            let dan = Math.floor(Math.random()*8)+2;
+            let num = Math.floor(Math.random()*9)+1;
+            let answer = dan*num;
+            let user = prompt(dan+" x "+num+" = ?");
+            
+            document.write("<p>제출 : "+dan+" x "+num+" = "+user+"</p>");
+
+            if(user == answer){
+                document.write("<p style='color:green'>정답입니다!</p>");
+            } else {
+                document.write("<p style='color:red'>틀렸습니다. 정답은 "+answer+" 입니다.</p>");
+            }
+        </script>
+    </body>
+</html>

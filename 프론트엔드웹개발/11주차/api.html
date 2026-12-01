@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <script src=https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js></script>
+    </head>
+    <body>
+        <script>
+        async function getData() {
+            try {
+                // [ 정상 상황 ] 일단 시도(try) 해보는 구역
+                const response = await axios.get('https://jsonplaceholder.typicode.com/posts');
+                console.log("성공!", response.data);
+            for (let i = 0; i < response.data.length; i++) {
+                    document.write( (i+1) + ". " +response.data[i].title + "<br>");
+            }
+            } catch (error) {
+                console.error("통신 실패 이유:", error.message);
+                alert("데이터를 불러오는데 실패했습니다. 인터넷 연결을 확인해주세요.");
+                }
+        }
+        getData();
+        </script>
+    </body>
+</html>

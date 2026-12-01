@@ -1,0 +1,25 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>break, continue 문</title>
+    </head>
+    <body>
+        <h3>break, continue 문</h3>
+        <hr>
+        <script>
+            let i=0;
+
+            // 0~20 사이의 짝수만 출력
+            while(i<100){
+                if(i>20)
+                break;
+                if(i%2 === 1){
+                    i++;
+                    continue;
+                }
+                document.write(i+" ");
+                i++
+            }
+        </script>
+    </body>
+</html>

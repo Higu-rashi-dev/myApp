@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div style="width: 500px;">
+        <canvas id="myChart"></canvas>
+    </div>
+    <script>
+        function updateChartData(value, label) {
+            if (chart_config.data.datasets[0].data.length >= 7) {
+                chart_config.data.datasets[0].data.shift();
+                chart_config.data.labels.shift();
+            }
+            chart_config.data.datasets[0].data.push(value);
+            chart_config.data.labels.push(label);
+            chart.update();
+        }
+
+        async function fetchRealtimeData() {
+            try {
+                const response = await axios.get('http://127.0.0.1:3001/api/data');
+                const newData = response.data;
+                updateChartData(newData.value, newData.label);
+            } catch (error) {
+                console.error("서버에서 데이터를 가져오는데 실패했습니다:", error.message);
+            }
+            setTimeout(fetchRealtimeData, 1000);
+            /* [시작] ➔ fetchRealtimeData() 실행
+             │
+             ├─ 1. 서버에 데이터 요청 (axios.get)
+             ├─ 2. 응답이 오면 데이터 처리 및 차트 업데이트
+             ├─ 3. 에러 발생 시 콘솔에 로그 출력
+             │
+             └─ [핵심] setTimeout(fetchRealtimeData, 1000) 
+                    └─► 1초 뒤에 자기 자신(fetchRealtimeData)을 다시 호출! (다시 1단계로) 출처:LLM */
+        }
+        fetchRealtimeData();
+
+        const chart_config = {
+            type: 'line',
+            data: {
+                labels: [1, 2, 3, 4, 5, 6, 7],
+                datasets: [{
+                    label: 'My Dataset',
+                    data: [65, 59, 80, 81, 56, 55, 40],
+                    fill: false,
+                    borderColor: 'rgb(75, 192, 192)',
+                    tension: 0.1
+                }]
+            },
+        };
+        const ctx = document.getElementById('myChart');
+        const chart = new Chart(ctx, chart_config);
+    </script>
+</body>
+
+</html>
